@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Test.ViewModels"
+             x:Class="Test.Views.UserPage"
+             Title="Пользователи">
+
+    <ContentPage.BindingContext>
+        <vm:UsersViewModel/>
+    </ContentPage.BindingContext>
+    
+    <ScrollView>
+        <CollectionView ItemsSource="{Binding Users}"
+                        SelectedItem="{Binding SelectedUser}"
+                        SelectionMode="Single">
+            <CollectionView.Header>
+                <Label Text="Информация о заголовке" FontSize="Header"/>
+            
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <HorizontalStackLayout>
+                        <Label Text="{Binding UserName}"/>
+                        <Label Text="{Binding Email}"/>
+                        <CheckBox IsChecked="{Binding IsFemale}"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+            <CollectionView.Footer >
+                <Label Text="Дата выгрузки: 2025-12-02"/>
+            </CollectionView.Footer>
+        </CollectionView>
+    </ScrollView>
+</ContentPage>
